@@ -18,8 +18,8 @@ namespace VetCare.UI.Datos
             List<Propietario> propietarios = new List<Propietario>();
             string consulta = "SELECT IdPropietario, Cedula, Nombre, Apellidos, Telefono, Correo, FechaRegistro " +
                 "FROM Propietario WHERE @Busqueda = '' OR " +
-                "CHARINDEX(@Busqueda, Cedula) > 0 OR CHARINDEX(@Busqueda, Nombre) > 0 OR " +
-                "CHARINDEX(@Busqueda, Apellidos) > 0 ORDER BY IdPropietario DESC";
+                "CHARINDEX(@Busqueda, Cedula) = 1 OR CHARINDEX(@Busqueda, Nombre) = 1 OR " +
+                "CHARINDEX(@Busqueda, Apellidos) = 1 ORDER BY IdPropietario DESC";
             using SqlConnection conexionSql = conexion.ObtenerConexion();
             using SqlCommand comando = new SqlCommand(consulta, conexionSql);
             comando.Parameters.Add("@Busqueda", System.Data.SqlDbType.VarChar, 80).Value = texto;

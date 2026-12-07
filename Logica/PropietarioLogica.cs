@@ -33,16 +33,34 @@ namespace VetCare.UI.Logica
             string mensaje = ValidarTexto(cedula, "cédula", 20);
             if (mensaje != "") return mensaje;
 
-            bool tieneLetraONumero = false;
+            bool tieneNumero = false;
             foreach (char caracter in cedula)
             {
-                if (char.IsLetterOrDigit(caracter))
-                    tieneLetraONumero = true;
-                else if (caracter != '-' && caracter != ' ' && caracter != '.' && caracter != '/')
-                    return "La cédula admite letras, números, espacios, guiones, puntos y barras.";
+                if (caracter >= '0' && caracter <= '9')
+                    tieneNumero = true;
+                else if (caracter != '-' && caracter != ' ')
+                    return "Usa números, guiones o espacios en la cédula.";
             }
 
-            if (!tieneLetraONumero) return "La cédula debe contener letras o números.";
+            if (!tieneNumero) return "La cédula debe contener números.";
+            return "";
+        }
+
+        public string ValidarNombre(string valor, string campo, int longitudMaxima)
+        {
+            string mensaje = ValidarTexto(valor, campo, longitudMaxima);
+            if (mensaje != "") return mensaje;
+
+            bool tieneLetra = false;
+            foreach (char caracter in valor.Normalize())
+            {
+                if (char.IsLetter(caracter))
+                    tieneLetra = true;
+                else if (caracter != ' ' && caracter != '-' && caracter != '\'' && caracter != '’')
+                    return "Usa letras, espacios, guiones o apóstrofos.";
+            }
+
+            if (!tieneLetra) return "El campo " + campo + " debe contener letras.";
             return "";
         }
 
@@ -121,8 +139,8 @@ namespace VetCare.UI.Logica
         {
             // Las reglas también se comprueban antes de acceder a los datos.
             if (ValidarCedula(propietario.Cedula) != "" ||
-                ValidarTexto(propietario.Nombre, "nombre", 50) != "" ||
-                ValidarTexto(propietario.Apellidos, "apellidos", 80) != "" ||
+                ValidarNombre(propietario.Nombre, "nombre", 50) != "" ||
+                ValidarNombre(propietario.Apellidos, "apellidos", 80) != "" ||
                 ValidarTelefono(propietario.Telefono) != "" ||
                 ValidarCorreo(propietario.Correo) != "")
                 return false;

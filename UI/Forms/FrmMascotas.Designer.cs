@@ -235,6 +235,7 @@ namespace VetCare
             txtBuscar.ShadowDecoration.CustomizableEdges = customizableEdges20;
             txtBuscar.Size = new Size(285, 36);
             txtBuscar.TabIndex = 10;
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
             // 
             // btnBuscar
             // 

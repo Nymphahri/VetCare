@@ -260,11 +260,12 @@ namespace VetCare
             txtBuscar.Location = new Point(452, 100);
             txtBuscar.MaxLength = 80;
             txtBuscar.Name = "txtBuscar";
-            txtBuscar.PlaceholderText = "";
+            txtBuscar.PlaceholderText = "Inicio de cédula, nombre o apellidos";
             txtBuscar.SelectedText = "";
             txtBuscar.ShadowDecoration.CustomizableEdges = customizableEdges20;
             txtBuscar.Size = new Size(285, 36);
             txtBuscar.TabIndex = 9;
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
             // 
             // btnBuscar
             // 

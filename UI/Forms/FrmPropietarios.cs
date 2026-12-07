@@ -91,8 +91,8 @@ namespace VetCare
             txtCorreo.Text = txtCorreo.Text.Trim();
 
             if (!MostrarValidacion(txtCedula, lblErrorCedula, propietarioLogica.ValidarCedula(txtCedula.Text))) return;
-            if (!MostrarValidacion(txtNombre, lblErrorNombre, propietarioLogica.ValidarTexto(txtNombre.Text, "nombre", 50))) return;
-            if (!MostrarValidacion(txtApellidos, lblErrorApellidos, propietarioLogica.ValidarTexto(txtApellidos.Text, "apellidos", 80))) return;
+            if (!MostrarValidacion(txtNombre, lblErrorNombre, propietarioLogica.ValidarNombre(txtNombre.Text, "nombre", 50))) return;
+            if (!MostrarValidacion(txtApellidos, lblErrorApellidos, propietarioLogica.ValidarNombre(txtApellidos.Text, "apellidos", 80))) return;
             if (!MostrarValidacion(txtTelefono, lblErrorTelefono, propietarioLogica.ValidarTelefono(txtTelefono.Text))) return;
             if (!MostrarValidacion(txtCorreo, lblErrorCorreo, propietarioLogica.ValidarCorreo(txtCorreo.Text))) return;
 
@@ -182,15 +182,20 @@ namespace VetCare
             txtBuscar.Focus();
         }
 
+        private void txtBuscar_TextChanged(object? sender, EventArgs e)
+        {
+            if (Visible) CargarPropietarios();
+        }
+
         private void CargarPropietarios()
         {
             try
             {
-                txtBuscar.Text = txtBuscar.Text.Trim();
-                if (txtBuscar.Text == "")
+                string busqueda = txtBuscar.Text.Trim();
+                if (busqueda == "")
                     dgvPropietarios.DataSource = propietarioLogica.Listar();
                 else
-                    dgvPropietarios.DataSource = propietarioLogica.Buscar(txtBuscar.Text);
+                    dgvPropietarios.DataSource = propietarioLogica.Buscar(busqueda);
                 foreach (DataGridViewColumn columna in dgvPropietarios.Columns)
                 {
                     switch (columna.Name)
@@ -202,7 +207,7 @@ namespace VetCare
                         case "NombreCompleto": columna.Visible = false; break;
                     }
                 }
-                LimpiarCampos();
+                LimpiarCampos(!txtBuscar.ContainsFocus);
                 lblResultadoBusqueda.Text = dgvPropietarios.Rows.Count + " propietario(s) encontrado(s).";
             }
 
@@ -235,7 +240,7 @@ namespace VetCare
             CargarPropietarios();
         }
 
-        private void LimpiarCampos()
+        private void LimpiarCampos(bool enfocar = true)
         {
             idPropietarioSeleccionado = 0;
             btnGuardar.Enabled = true;
@@ -248,7 +253,7 @@ namespace VetCare
             txtApellidos.Clear();
             txtTelefono.Clear();
             txtCorreo.Clear();
-            txtCedula.Focus();
+            if (enfocar) txtCedula.Focus();
         }
 
         private void LimpiarErrores()

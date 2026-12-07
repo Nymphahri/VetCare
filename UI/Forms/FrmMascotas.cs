@@ -197,15 +197,20 @@ namespace VetCare
             txtBuscar.Focus();
         }
 
+        private void txtBuscar_TextChanged(object? sender, EventArgs e)
+        {
+            if (Visible) CargarMascotas();
+        }
+
         private void CargarMascotas()
         {
             try
             {
-                txtBuscar.Text = txtBuscar.Text.Trim();
-                if (txtBuscar.Text == "")
+                string busqueda = txtBuscar.Text.Trim();
+                if (busqueda == "")
                     dgvMascotas.DataSource = mascotaLogica.Listar();
                 else
-                    dgvMascotas.DataSource = mascotaLogica.Buscar(txtBuscar.Text);
+                    dgvMascotas.DataSource = mascotaLogica.Buscar(busqueda);
                 foreach (DataGridViewColumn columna in dgvMascotas.Columns)
                 {
                     switch (columna.Name)
@@ -221,7 +226,7 @@ namespace VetCare
                         case "Edad": columna.HeaderText = "Edad (años cumplidos)"; break;
                     }
                 }
-                LimpiarCampos();
+                LimpiarCampos(!txtBuscar.ContainsFocus);
                 lblResultadoBusqueda.Text = dgvMascotas.Rows.Count + " mascota(s) encontrada(s).";
             }
             catch (Exception)
@@ -252,7 +257,7 @@ namespace VetCare
             lblErrorFecha.Text = "";
         }
 
-        private void LimpiarCampos()
+        private void LimpiarCampos(bool enfocar = true)
         {
             idMascotaSeleccionada = 0;
             btnGuardar.Enabled = lstPropietarios.Items.Count > 0;
@@ -265,7 +270,7 @@ namespace VetCare
             txtEspecie.Clear();
             txtRaza.Clear();
             dtpFechaNacimiento.Value = DateTime.Today;
-            lstPropietarios.Focus();
+            if (enfocar) lstPropietarios.Focus();
         }
 
         private void btnLimpiar_Click(object? sender, EventArgs e)
